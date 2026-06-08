@@ -138,7 +138,7 @@ def consulta_view(page: ft.Page):
     # CONTENEDOR PARA REGISTROS
     # *******************************************
 
-    lista_datos = ft.Column(scroll=ft.ScrollMode.AUTO, height=200, spacing=10)
+    lista_datos = ft.Column(scroll=ft.ScrollMode.AUTO, expand=True, spacing=10)
     dlg_confirm = ft.AlertDialog(
         title=ft.Text("Confirmar eliminación"),
          content=ft.Text("¿Seguro que deseas eliminar este alumno?"),
@@ -593,8 +593,8 @@ def consulta_view(page: ft.Page):
                                         ),
                                         lista_datos
                                     ],
-                                    spacing=10,
-                                    scroll=ft.ScrollMode.AUTO
+                                    expand=True,
+                                    spacing=10
                                 ),
                                 width=500,
                                 height=500,
