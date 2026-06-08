@@ -17,28 +17,50 @@ def login_view(page: ft.Page):
 
     # Campos de texto login
     # *******************************************
-    usuario = ft.TextField(label="Usuario", width=250)
-    password = ft.TextField(label="Contraseña", password=True, can_reveal_password=True, width=250)
+    usuario = ft.TextField(
+        label="Usuario", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
+    
+    password = ft.TextField(
+        label="Contraseña", 
+        password=True, 
+        can_reveal_password=True, 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
 
     # Campos de texto registro
     # *******************************************
     usuario_nuevo = ft.TextField(
         label="Nuevo Usuario",
-        width=250
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     password_nueva = ft.TextField(
         label="Contraseña",
         password=True,
         can_reveal_password=True,
-        width=250
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     confirmar = ft.TextField(
         label="Confirmar Contraseña",
         password=True,
         can_reveal_password=True,
-        width=250
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     resultado = ft.Text()
@@ -48,7 +70,9 @@ def login_view(page: ft.Page):
 
     formulario_registro = ft.Column(
         [
-            ft.Divider(),
+            ft.Divider(
+                color="#DDD6FE",
+                thickness=1),
             ft.Text("CREAR CUENTA", size=18, weight="bold"),
             usuario_nuevo,
             password_nueva,
@@ -152,53 +176,63 @@ def login_view(page: ft.Page):
     btn_ingresar = ft.ElevatedButton(
         "Ingresar",
         on_click=iniciar_sesion,
-        width=250)
+        width=250,
+        bgcolor="#7C3AED",
+        color="white")
     
     btn_crear = ft.TextButton(
         "¿No tienes cuenta? Crear cuenta",
-        on_click=mostrar_registro)
+        on_click=mostrar_registro,
+        style=ft.ButtonStyle(
+        color="#7C3AED"
+        )
+    )
 
     btn_registrar = ft.ElevatedButton(
         "Registrar",
         on_click=registrar,
         width=250,
-        visible=False
+        visible=False,
+        bgcolor="#10B981",
+        color="white"
     )
 
     return ft.View(
-    route="/",
-    vertical_alignment=ft.MainAxisAlignment.CENTER,
-    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-    controls=[
-        ft.Container(
-            width=420,
-            padding=20,
-            bgcolor=ft.Colors.WHITE,
-            border_radius=15,
-            shadow=ft.BoxShadow(
-                blur_radius=15,
-                spread_radius=1,
-                color=ft.Colors.BLACK12
-            ),
-            content=ft.Column(
-                [
-                    ft.Text(
-                        "INICIO DE SESIÓN",
-                        size=24,
-                        weight="bold"
-                    ),
-                    usuario,
-                    password,
-                    btn_ingresar,
-                    btn_crear,
-                    formulario_registro,
-                    btn_registrar,
-                    resultado
-                ],
-                horizontal_alignment=ft.CrossAxisAlignment.CENTER,
-                spacing=10,
-                tight=True
+        route="/",
+        bgcolor="#EDE9FE",
+        vertical_alignment=ft.MainAxisAlignment.CENTER,
+        horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+        controls=[
+            ft.Container(
+                width=420,
+                padding=20,
+                bgcolor="#FFFFFF",
+                border_radius=15,
+                shadow=ft.BoxShadow(
+                    blur_radius=20,
+                    spread_radius=2,
+                    color="#00000030"
+                ),
+                content=ft.Column(
+                    [
+                        ft.Text(
+                            "INICIO DE SESIÓN",
+                            size=24,
+                            weight="bold",
+                            color="#5B21B6"
+                        ),
+                        usuario,
+                        password,
+                        btn_ingresar,
+                        btn_crear,
+                        formulario_registro,
+                        btn_registrar,
+                        resultado
+                    ],
+                    horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                    spacing=10,
+                    tight=True
+                )
             )
-        )
-    ]
-)
+        ]
+    )

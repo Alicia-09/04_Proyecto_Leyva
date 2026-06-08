@@ -17,29 +17,71 @@ def alumnos_view(page: ft.Page):
 
     # ---------------- CAMPOS ----------------
 
-    matricula = ft.TextField(label="Matrícula", width=250)
-    apellido_paterno = ft.TextField(label="Apellido Paterno", width=250)
-    apellido_materno = ft.TextField(label="Apellido Materno", width=250)
-    nombres = ft.TextField(label="Nombre(s)", width=250)
-    curp = ft.TextField(label="CURP", width=250)
+    matricula = ft.TextField(
+        label="Matrícula", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
+    
+    apellido_paterno = ft.TextField(
+        label="Apellido Paterno", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
+    
+    apellido_materno = ft.TextField(
+        label="Apellido Materno", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
+    
+    nombres = ft.TextField(
+        label="Nombre(s)", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
+    
+    curp = ft.TextField(
+        label="CURP", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
 
     especialidad = ft.Dropdown(
         label="Especialidad",
         width=250,
+        border_color="#C4B5FD",
         options=[
             ft.dropdown.Option("Programación"),
-            ft.dropdown.Option("Contabilidad"),
+            ft.dropdown.Option("Secretariado Bilingue"),
             ft.dropdown.Option("Electrónica"),
-            ft.dropdown.Option("Administración"),
+            ft.dropdown.Option("Recursos Humanos"),
         ],
     )
 
-    telefono = ft.TextField(label="Teléfono", width=250)
-    ciudad = ft.TextField(label="Ciudad de Origen", width=250)
+    telefono = ft.TextField(
+        label="Teléfono",
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
+    
+    ciudad = ft.TextField(
+        label="Ciudad de Origen", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
 
     estado = ft.Dropdown(
         label="Estado",
         width=250,
+        border_color="#C4B5FD",
         options=[
             ft.dropdown.Option("Chihuahua"),
             ft.dropdown.Option("Sonora"),
@@ -52,21 +94,25 @@ def alumnos_view(page: ft.Page):
     disciplina = ft.Dropdown(
         label="Disciplina Deportiva",
         width=250,
+        border_color="#C4B5FD",
         options=[
             ft.dropdown.Option("Fútbol"),
             ft.dropdown.Option("Basquetbol"),
             ft.dropdown.Option("Voleibol"),
             ft.dropdown.Option("Atletismo"),
             ft.dropdown.Option("Natación"),
+            ft.dropdown.Option("Ninguno")
         ],
     )
 
-    foto = ft.TextField(label="Ruta de Foto", width=250)
+    foto = ft.TextField(
+        label="Ruta de Foto", 
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED")
 
     resultado = ft.Text()
-
-
-
 
     def validar():
         
@@ -225,17 +271,23 @@ def alumnos_view(page: ft.Page):
 
     btn_guardar = ft.ElevatedButton(
         "Guardar",
-        on_click=guardar
+        on_click=guardar,
+        bgcolor="#10B981",
+        color="white"
     )
 
     btn_limpiar = ft.ElevatedButton(
          "Limpiar",
-         on_click=limpiar
+         on_click=limpiar,
+         bgcolor="#F59E0B",
+         color="white"
     )
 
     btn_registros = ft.ElevatedButton(
         "Ver Registros",
-        on_click=lambda e: page.go("/consulta")
+        on_click=lambda e: page.go("/consulta"),
+        bgcolor="#7C3AED",
+        color="white"
     )
 
     fila1 = ft.Row(
@@ -273,28 +325,44 @@ def alumnos_view(page: ft.Page):
     
     return ft.View(
         route="/alumnos",
+        bgcolor="#EDE9FE",
         vertical_alignment=ft.MainAxisAlignment.CENTER,
         horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         controls=[
             ft.Container(
                 content=ft.Column(
                     [
-                        ft.Text("REGISTRO DE ALUMNOS", size=22, weight="bold"),
+                        ft.Text("REGISTRO DE ALUMNOS", 
+                                size=22, 
+                                weight="bold",
+                                color="#5B21B6"),
                         fila1,
                         fila2,
                         fila3,
                         fila4,
                         fila5,
                         foto,
+
+                        ft.Divider(
+                            color="#DDD6FE",
+                            thickness=1
+                        ),
+
                         fila_botones,
                         resultado,
                     ],
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+                    spacing=12,
                 ),
                 width=700,
                 padding=20,
-                bgcolor=ft.Colors.GREY_100,
+                bgcolor="#FFFFFF",
                 border_radius=15,
+                shadow=ft.BoxShadow(
+                    blur_radius=20,
+                    spread_radius=2,
+                    color="#00000030"
+                ),
             )
         ],
     )

@@ -6,7 +6,7 @@ from consulta_alumnos import consulta_view
 def main(page: ft.Page):
 
     page.title = "Sistema Escolar"
-    page.bgcolor = ft.Colors.LIGHT_BLUE_50
+    page.theme_mode = ft.ThemeMode.LIGHT
     page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
 

@@ -16,110 +16,120 @@ def consulta_view(page: ft.Page):
     # *******************************************
 
     matricula = ft.TextField(
-       label="Matrícula",
-       width=260
+        label="Matrícula",
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
+
 
     apellido_paterno = ft.TextField(
         label="Apellido Paterno",
-        width=260
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     apellido_materno = ft.TextField(
         label="Apellido Materno",
-        width=260
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED" 
     )
 
     nombres = ft.TextField(
         label="Nombre(s)",
-        width=260
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     curp = ft.TextField(
         label="CURP",
-        width=260
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     especialidad = ft.Dropdown(
 
-    label="Especialidad",
-
+        label="Especialidad",
        width=260,
-
+       border_color="#C4B5FD",
        options=[
-
-           ft.dropdown.Option("Programación"),
-           ft.dropdown.Option("Contabilidad"),
-           ft.dropdown.Option("Electrónica"),
-           ft.dropdown.Option("Administración")
-
+            ft.dropdown.Option("Programación"),
+            ft.dropdown.Option("Secretariado Bilingue"),
+            ft.dropdown.Option("Electrónica"),
+            ft.dropdown.Option("Recursos Humanos"),
        ]
 
     )
 
     telefono = ft.TextField(
         label="Teléfono",
-        width=260
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     ciudad = ft.TextField(
         label="Ciudad de Origen",
-        width=250
+        width=250,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
     
 
     estado = ft.Dropdown(
         width=250,
-
         label="Estado",
-
+        border_color="#C4B5FD",
         options=[
-
             ft.dropdown.Option("Chihuahua"),
-
             ft.dropdown.Option("Sonora"),
-
             ft.dropdown.Option("Coahuila"),
-
             ft.dropdown.Option("Durango"),
-
             ft.dropdown.Option("Nuevo León")
-
         ]
     )
 
     disciplina = ft.Dropdown(
 
         width=260,
-
         label="Disciplina Deportiva",
-
+        border_color="#C4B5FD",
         options=[
-
             ft.dropdown.Option("Fútbol"),
-
             ft.dropdown.Option("Basquetbol"),
-
             ft.dropdown.Option("Voleibol"),
-
             ft.dropdown.Option("Atletismo"),
-
-            ft.dropdown.Option("Natación")
+            ft.dropdown.Option("Natación"),
+            ft.dropdown.Option("Ninguno")
 
         ]
     )
 
     foto = ft.TextField(
-
        label="Ruta de Foto",
-
-       width=260
-
+       width=260,
+       border_color="#C4B5FD",
+       focused_border_color="#7C3AED",
+       cursor_color="#7C3AED"
     )
 
     busqueda = ft.TextField(
         label="Buscar matrícula o apellido",
-        width=260
+        width=260,
+        border_color="#C4B5FD",
+        focused_border_color="#7C3AED",
+        cursor_color="#7C3AED"
     )
 
     resultado = ft.Text()
@@ -413,35 +423,45 @@ def consulta_view(page: ft.Page):
 
         "Registrar Alumno",
         on_click=lambda e: page.go("/alumnos"),
-        width=150
+        width=180,
+        bgcolor="#7C3AED",
+        color="white"
     )
 
     btn_consultar = ft.ElevatedButton(
 
         "Consultar",
         on_click=consultar,
-        width=110
+        width=110,
+        bgcolor="#7C3AED",
+        color="white"
     )
 
     btn_actualizar = ft.ElevatedButton(
 
         "Actualizar",
         on_click=actualizar,
-        width=115
+        width=115,
+        bgcolor="#10B981",
+        color="white"
     )
 
     btn_eliminar = ft.ElevatedButton(
 
         "Eliminar",
         on_click=confirmar_eliminar,
-        width=105
+        width=105,
+        bgcolor="#EF4444",
+        color="white"
     )
 
     btn_limpiar = ft.ElevatedButton(
 
         "Limpiar",
         on_click=limpiar,
-        width=100
+        width=100,
+        bgcolor="#F59E0B",
+        color="white"
     )
 
     btn_salir = ft.ElevatedButton(
@@ -449,8 +469,7 @@ def consulta_view(page: ft.Page):
         "Salir",
         on_click=salir,
         width=100,
-
-        bgcolor="red",
+        bgcolor="#64748B",
         color="white"
     )
 
@@ -463,7 +482,7 @@ def consulta_view(page: ft.Page):
             btn_consultar,
             btn_actualizar
         ],
-        alignment=ft.MainAxisAlignment.CENTER #Centrado de Botones de la Fila1
+        alignment=ft.MainAxisAlignment.CENTER 
     )
     fila2 = ft.Row(
         [
@@ -471,7 +490,7 @@ def consulta_view(page: ft.Page):
             btn_limpiar,
             btn_salir
         ],
-        alignment=ft.MainAxisAlignment.CENTER # Centrado de Botones de la fila2
+        alignment=ft.MainAxisAlignment.CENTER 
     )
 
     # INTERFAZ PRINCIPAL (FORMULARIO)
@@ -481,6 +500,7 @@ def consulta_view(page: ft.Page):
 
     return ft.View(
     route="/consulta",
+    bgcolor="#EDE9FE",
     controls=[
         ft.Container(
             expand=True,
@@ -490,7 +510,8 @@ def consulta_view(page: ft.Page):
                     ft.Text(
                         "CONSULTA DE ALUMNOS",
                         size=22,
-                        weight="bold"
+                        weight="bold",
+                        color="#5B21B6"
                     ),
 
                     ft.Row(
@@ -498,11 +519,15 @@ def consulta_view(page: ft.Page):
                             busqueda,
                             ft.ElevatedButton(
                                 "Buscar",
-                                on_click=buscar
+                                on_click=buscar,
+                                bgcolor="#7C3AED",
+                                color="white"
                             ),
                             ft.ElevatedButton(
                                 "Consultar",
-                                on_click=consultar
+                                on_click=consultar,
+                                bgcolor="#7C3AED",
+                                color="white"
                             )
                         ],
                         alignment=ft.MainAxisAlignment.CENTER
@@ -510,62 +535,34 @@ def consulta_view(page: ft.Page):
 
                     ft.Row(
                         [
-                            # FORMULARIO
+                            # diseño formulario izquierdo
                             ft.Container(
                                 content=ft.Column(
                                     [
                                         ft.Text(
                                             "FORMULARIO",
                                             size=18,
-                                            weight="bold"
+                                            weight="bold",
+                                            color="#5B21B6"
                                         ),
 
-                                        ft.Row(
-                                            [
-                                                matricula,
-                                                apellido_paterno
-                                            ],
-                                            alignment=ft.MainAxisAlignment.CENTER
-                                        ),
+                                        ft.Row([matricula, apellido_paterno],
+                                            alignment=ft.MainAxisAlignment.CENTER),
 
-                                        ft.Row(
-                                            [
-                                                apellido_materno,
-                                                nombres
-                                            ],
-                                            alignment=ft.MainAxisAlignment.CENTER
-                                        ),
+                                        ft.Row([apellido_materno, nombres],
+                                            alignment=ft.MainAxisAlignment.CENTER),
 
-                                        ft.Row(
-                                            [
-                                                curp,
-                                                especialidad
-                                            ],
-                                            alignment=ft.MainAxisAlignment.CENTER
-                                        ),
+                                        ft.Row([curp, especialidad],
+                                            alignment=ft.MainAxisAlignment.CENTER),
 
-                                        ft.Row(
-                                            [
-                                                telefono,
-                                                ciudad
-                                            ],
-                                            alignment=ft.MainAxisAlignment.CENTER
-                                        ),
+                                        ft.Row([telefono, ciudad],
+                                            alignment=ft.MainAxisAlignment.CENTER),
 
-                                        ft.Row(
-                                            [
-                                                estado,
-                                                disciplina
-                                            ],
-                                            alignment=ft.MainAxisAlignment.CENTER
-                                        ),
+                                        ft.Row([estado, disciplina],
+                                            alignment=ft.MainAxisAlignment.CENTER),
 
-                                        ft.Row(
-                                            [
-                                                foto
-                                            ],
-                                            alignment=ft.MainAxisAlignment.CENTER
-                                        ),
+                                        ft.Row([foto],
+                                            alignment=ft.MainAxisAlignment.CENTER),
 
                                         fila1,
                                         fila2
@@ -574,31 +571,41 @@ def consulta_view(page: ft.Page):
                                     horizontal_alignment=ft.CrossAxisAlignment.CENTER
                                 ),
                                 width=600,
-                                bgcolor=ft.Colors.WHITE,
+                                bgcolor="#FFFFFF",
                                 padding=20,
-                                border_radius=15
+                                border_radius=15,
+                                shadow=ft.BoxShadow(
+                                    blur_radius=20,
+                                    spread_radius=2,
+                                    color="#00000030"
+                                )
                             ),
 
-                            # LISTA DE ALUMNOS
+                            # diseño registro alumnos derecha
                             ft.Container(
                                 content=ft.Column(
                                     [
                                         ft.Text(
                                             "ALUMNOS",
                                             size=18,
-                                            weight="bold"
+                                            weight="bold",
+                                            color="#5B21B6"
                                         ),
-
                                         lista_datos
                                     ],
                                     spacing=10,
                                     scroll=ft.ScrollMode.AUTO
                                 ),
-                                width=600,
-                                height=420,
-                                bgcolor=ft.Colors.GREY_100,
+                                width=500,
+                                height=500,
+                                bgcolor="#FFFFFF",
                                 padding=20,
-                                border_radius=15
+                                border_radius=15,
+                                shadow=ft.BoxShadow(
+                                    blur_radius=20,
+                                    spread_radius=2,
+                                    color="#00000030"
+                                )
                             )
                         ],
                         alignment=ft.MainAxisAlignment.CENTER,
